@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/pages.css" />
   <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/quant-lab.css" />
 </head>
 <body>
 
@@ -33,7 +34,7 @@
     <li><a href="#" id="nav-home"       onclick="showPage('home'); return false;" class="active">Home</a></li>
     <li><a href="#" id="nav-experience" onclick="showPage('experience-detail'); return false;">Experience</a></li>
     <li><a href="#" id="nav-skills"     onclick="showPage('skills-overview'); return false;">Skill Alignment</a></li>
-    <li><a href="https://drive.google.com/file/d/1ie7blieqrY69-_bJsJI24AnKI0sWvYqi/view?usp=drive_link" target="_blank" id="nav-resume">Resume</a></li>
+    <li><a href="https://drive.google.com/file/d/1SRjVRVYyLxjWtMa4t_4dToJIS3QD7ZHe/view?usp=drive_link" target="_blank" id="nav-resume">Resume</a></li>
     <li><a href="#" id="nav-contact"    onclick="scrollToSection('contact'); return false;">Contact</a></li>
   </ul>
 </nav>
@@ -47,6 +48,7 @@
   <!-- Background layers -->
   <div class="home-bg"></div>
   <div class="grid-lines"></div>
+  <div id="hero-3d-manifold"></div>
   <canvas id="canvas-particles"></canvas>
 
   <!-- ── Hero ── -->
@@ -74,7 +76,7 @@
 
           <div class="hero-actions hero-anim-4">
             <button type="button" class="btn btn-primary" onclick="showPage('skills-overview')" id="btn-explore-skills">Explore Skills</button>
-            <a href="https://drive.google.com/file/d/1ie7blieqrY69-_bJsJI24AnKI0sWvYqi/view?usp=drive_link" target="_blank" class="btn btn-outline" id="btn-view-resume">View Resume</a>
+            <a href="https://drive.google.com/file/d/1SRjVRVYyLxjWtMa4t_4dToJIS3QD7ZHe/view?usp=drive_link" target="_blank" class="btn btn-outline" id="btn-view-resume">View Resume</a>
             <button type="button" class="btn btn-outline btn-chat-trigger" style="border-color: var(--tech); color: var(--tech);" onclick="toggleChat()" id="btn-chat-resume">Ask AI (ResumeLLM)</button>
           </div>
         </div>
@@ -184,11 +186,11 @@
   <div class="stats-strip">
     <div class="stats-inner">
       <div class="stat-item">
-        <span class="stat-num" data-val="2+">2+</span>
+        <span class="stat-num" data-val="3+">3+</span>
         <span class="stat-label">Years Experience</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num" data-val="2">2</span>
+        <span class="stat-num" data-val="4">4</span>
         <span class="stat-label">Companies</span>
       </div>
       <div class="stat-item">
@@ -332,6 +334,85 @@
     </div>
   </div>
 
+  <!-- ── 3D Quantitative Knowledge & Architecture Matrix ── -->
+  <div class="section quant-hub-section" id="quant-hub" style="padding-top: 0;">
+    <div class="section-label reveal">Quant Knowledge Matrix</div>
+    <h2 class="section-title reveal d1">Quantitative Framework &amp; Architecture</h2>
+    <p class="section-subtitle reveal d2">Interactive 3D exploration of continuous-time mathematical finance, financial engineering pipelines, and core quantitative theorems.</p>
+
+    <div class="quant-hub-frame reveal d3">
+      <!-- Top Mode & Action Bar -->
+      <div class="quant-hub-header">
+        <div class="quant-hub-modes">
+          <button type="button" class="qh-mode-btn active" data-mode="framework">
+            <span>🌐</span> Core Framework Constellation
+          </button>
+          <button type="button" class="qh-mode-btn" data-mode="pipeline">
+            <span>🏢</span> Financial Engineering Pipeline
+          </button>
+          <button type="button" class="qh-mode-btn" data-mode="theorems">
+            <span>📐</span> Mathematical Theorems Dossier
+          </button>
+        </div>
+        <div class="quant-hub-actions">
+          <button type="button" class="qh-action-btn" id="qh-btn-reset" title="Reset 3D camera angle">
+            <span>↺</span> Reset View
+          </button>
+        </div>
+      </div>
+
+      <!-- Split View: 3D Canvas + Informative Dossier Panel -->
+      <div class="quant-hub-body">
+        <div class="quant-hub-viewport" id="quant-hub-viewport">
+          <div class="qh-hint">
+            🖱️ Drag to rotate 3D · Click any node/layer to inspect details · Scroll to zoom
+          </div>
+        </div>
+
+        <!-- Informative Dossier Card -->
+        <div class="qh-dossier-panel" id="qh-dossier-panel">
+          <div>
+            <span class="qh-dossier-tag" id="qh-dossier-tag">Framework Pillar 01</span>
+            <h3 class="qh-dossier-title" id="qh-dossier-title">Stochastic Calculus &amp; Pricing Models</h3>
+            <div class="qh-dossier-subtitle" id="qh-dossier-subtitle">Continuous-Time Mathematical Finance &amp; Martingale Pricing</div>
+
+            <!-- Mathematical Formula Box -->
+            <div class="qh-dossier-math-box">
+              <div class="qh-dossier-math" id="qh-dossier-math">
+                dS_t = \mu S_t dt + \sigma S_t dW_t \quad | \quad V(S,t) = e^{-r(T-t)}\mathbb{E}^\mathbb{Q}[\Phi(S_T) \mid \mathcal{F}_t]
+              </div>
+            </div>
+
+            <p class="qh-dossier-desc" id="qh-dossier-desc">
+              Formulation of asset dynamics under risk-neutral measures. Utilizing Itô integration, change of numéraire via Girsanov theorem, and Feynman-Kac stochastic representation to value non-linear contingent claims.
+            </p>
+
+            <!-- Banking & Industry Implementation -->
+            <div class="qh-dossier-applied-box">
+              <span class="qh-applied-label">Industry &amp; Production Implementation</span>
+              <p class="qh-applied-text" id="qh-dossier-applied">
+                Built Monte Carlo risk models and deterministic PDE solvers for complex asset payoffs and structured scenarios at EY and research publications.
+              </p>
+            </div>
+
+            <div class="qh-dossier-pills" id="qh-dossier-pills">
+              <span class="qh-pill">Itô SDEs</span>
+              <span class="qh-pill">Martingale Measures</span>
+              <span class="qh-pill">Fokker-Planck</span>
+              <span class="qh-pill">Monte Carlo</span>
+            </div>
+          </div>
+
+          <!-- Dossier Footer Nav -->
+          <div class="qh-dossier-nav">
+            <button type="button" class="qh-nav-btn" id="qh-btn-prev">← Previous Pillar</button>
+            <button type="button" class="qh-nav-btn" id="qh-btn-next">Next Pillar →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ── Projects ── -->
   <div class="section" style="padding-top: 0;">
     <div class="section-label reveal">Built</div>
@@ -464,6 +545,7 @@
 
 
 <div id="skills-overview" class="page">
+  <div id="skills-3d-bg"></div>
 
   <div class="skills-hero">
     <div class="section-label">Skill Alignment</div>
@@ -783,6 +865,7 @@
      ║              EXPERIENCE DETAIL PAGE                ║
      ╚══════════════════════════════════════════════════════╝ -->
 <div id="experience-detail" class="page">
+  <div id="experience-3d-bg"></div>
 
   <div class="exp-detail-hero">
     <div class="exp-detail-hero-inner">
@@ -980,6 +1063,12 @@
     </button>
   </form>
 </div>
+
+<!-- ═══════════════════════ THREE.JS & 3D QUANT SCRIPTS ════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/three-hero-manifold.js"></script>
+<script src="js/three-quant-lab.js"></script>
+<script src="js/three-page-backgrounds.js"></script>
 
 <!-- ═══════════════════════ SCRIPTS ════════════════════════ -->
 <script src="js/navigation.js"></script>
